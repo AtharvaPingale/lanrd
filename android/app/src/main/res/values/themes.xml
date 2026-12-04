@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Lanrd" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/lanrd_primary</item>
+        <item name="colorOnPrimary">@color/lanrd_on_primary</item>
+        <item name="colorPrimaryContainer">@color/lanrd_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lanrd_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/lanrd_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/lanrd_on_secondary_container</item>
+        <item name="colorSurface">@color/lanrd_surface</item>
+        <item name="colorSurfaceContainer">@color/lanrd_surface_container</item>
+        <item name="colorOnSurface">@color/lanrd_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/lanrd_on_surface_variant</item>
+        <item name="colorError">@color/lanrd_error</item>
+        <item name="colorErrorContainer">@color/lanrd_error_container</item>
+        <item name="colorOnErrorContainer">@color/lanrd_on_error_container</item>
+        <item name="android:colorBackground">@color/lanrd_surface</item>
+        <item name="android:windowBackground">@color/lanrd_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+    </style>
+</resources>

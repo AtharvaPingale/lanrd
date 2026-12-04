@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">lanrd</string>
+    <string name="not_paired">Not paired</string>
+    <string name="app_tagline">Your PC screen on your phone, over your own Wi-Fi</string>
+    <string name="paired_host_label">PAIRED HOST</string>
+    <string name="unpaired_hint">Stop lanrd-host on your PC, run lanrd-host pair, then tap Scan QR.</string>
+    <string name="host_address">%1$s:%2$d</string>
+    <string name="host_title">Host %1$s</string>
+    <string name="decoder_info">Decoder info</string>
+    <string name="copy_report">Copy report</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="collecting">Reading decoders…</string>
+    <string name="decoder_report_failed">Could not read decoders: %1$s</string>
+    <string name="connect">Connect</string>
+    <string name="scan_qr">Scan QR</string>
+    <string name="paste_uri">Paste URI</string>
+    <string name="pair">Pair</string>
+    <string name="forget">Forget</string>
+    <string name="forget_confirm">Forget this host? You\'ll have to pair again to connect.</string>
+    <string name="paired_toast">Paired with host %1$s</string>
+    <string name="pairing_title">Pairing</string>
+    <string name="pairing_connecting">Connecting to your PC…</string>
+    <string name="pairing_waiting">Now approve this phone on your PC: type y in the lanrd-host window.</string>
+    <string name="pairing_denied">Your PC didn\'t approve this phone. Nothing was paired. Run lanrd-host pair on the PC to try again.</string>
+    <string name="pairing_not_recognized">That isn\'t the PC in this QR code, or the code has already been used or has expired. Run lanrd-host pair on the PC for a new one.</string>
+    <string name="pairing_version">This phone and the PC run different versions of lanrd. Update both.</string>
+    <string name="pairing_failed">Pairing failed: %1$s. Make sure lanrd-host pair is still waiting, and that the phone is on the same network.</string>
+    <string name="pairing_cancelled">Pairing cancelled.</string>
+    <string name="not_a_pairing_code">That isn\'t a lanrd pairing code. Run lanrd-host pair on the PC.</string>
+    <string name="scan_failed">Scan failed: %1$s</string>
+    <string name="continue_label">Continue</string>
+    <string name="open_settings">Open settings</string>
+    <string name="local_network_rationale">lanrd needs access to devices on your local network to reach the PC you paired with.</string>
+    <string name="local_network_denied">%1$s. Allow it in the app\'s settings to connect.</string>
+</resources>

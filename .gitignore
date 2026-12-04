@@ -1,0 +1,43 @@
+# --- Host (CMake / MSVC / vcpkg) ---
+/out/
+/build/
+/host/out/
+/host/build/
+vcpkg_installed/
+CMakeUserPresets.json
+.vs/
+*.user
+*.pdb
+*.ilk
+*.obj
+
+# --- Fuzzing artifacts ---
+crash-*
+leak-*
+timeout-*
+oom-*
+host/fuzz/corpus/
+
+# --- E2E test output and data (tests/e2e/data holds real pairing secrets) ---
+/tests/e2e/data/
+/tests/e2e/out/
+out*.h264
+
+# --- Android / Gradle ---
+.gradle/
+android/**/build/
+android/local.properties
+android/captures/
+android/.kotlin/
+*.iml
+.idea/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- Editors and OS ---
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

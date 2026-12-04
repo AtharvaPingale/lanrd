@@ -1,0 +1,47 @@
+{
+  "secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "hello": {
+    "version": 2,
+    "nc": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+    "device_id": "5051525354555657",
+    "video_port": 9000,
+    "client_screen_w": 3120,
+    "client_screen_h": 1440,
+    "device_name": "Example Phone 01"
+  },
+  "nh": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "hello_msg": "010200c0c1c2c3c4c5c6c7c8c9cacbcccdcecf50515253545556572823300ca005104578616d706c652050686f6e65203031",
+  "hello_ack_core": "020200a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "transcript": "2f8649229a58ffee9b41e36faacd898a64b0214f674e077da8bd01807ec489b9",
+  "host_proof": "364419dd68910a63f456ee4d5ce96ebcdcc52104a160238b7137108ae2bc2007",
+  "client_proof": "9cbfa78a72b4bc68656b36d2906c2fd654bbba3b6c8bf447d4d2e747713148f0",
+  "hello_ack_msg": "020200a0a1a2a3a4a5a6a7a8a9aaabacadaeaf364419dd68910a63f456ee4d5ce96ebcdcc52104a160238b7137108ae2bc2007",
+  "auth_msg": "039cbfa78a72b4bc68656b36d2906c2fd654bbba3b6c8bf447d4d2e747713148f0",
+  "keys": {
+    "ctrl_c2h": {
+      "label": "lanrd-v1-ctrl-c2h",
+      "channel_id": 1,
+      "key": "3f0d1c181e6b3711a7df7d24dac90fb4"
+    },
+    "ctrl_h2c": {
+      "label": "lanrd-v1-ctrl-h2c",
+      "channel_id": 2,
+      "key": "8e25f500fe67269a92448310f2e8f49f"
+    },
+    "video": {
+      "label": "lanrd-v1-video-h2c",
+      "channel_id": 3,
+      "key": "c40e644e470fda47bb8a232122c99023"
+    },
+    "input": {
+      "label": "lanrd-v1-input-c2h",
+      "channel_id": 4,
+      "key": "6e10393b9215c84d5687e877594103ee"
+    },
+    "nack": {
+      "label": "lanrd-v1-nack-c2h",
+      "channel_id": 5,
+      "key": "c2dc3ae8548bd09697bbae5a559be24b"
+    }
+  }
+}

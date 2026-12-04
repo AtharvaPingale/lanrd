@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lanrd latency timer</title>
+<!--
+  Glass-to-glass measurement (PLAN.md 9.6, used in H5).
+
+  Open this page fullscreen on the host monitor (press F, or click the button) and stream that
+  monitor to the phone. Put the phone next to the monitor and film both with a second phone at
+  240 fps slow motion. In each frame of the video, read the number on the monitor and the number
+  on the phone's picture of it; the difference (monitor - phone) is the delay. Read 50 pairs.
+
+  The counter is performance.now() in whole milliseconds since the page loaded or was last reset
+  (press R or click the counter), shown as 6 digits and wrapping at 1,000,000 ms (about 16.7
+  minutes). It updates on every requestAnimationFrame, so on a 60 Hz monitor it changes every
+  16.7 ms. Each reading is quantized to that step; the median of many samples is still
+  meaningful, individual samples are not. If a pair straddles a wrap, add 1,000,000 to the
+  smaller value before subtracting.
+
+  Keep the page open and the monitor's refresh rate at the value used for the stream. Hardware
+  acceleration in the browser should stay on, or the page may run below the monitor's rate.
+-->
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8a8a8a;
+    --warn: #f5b942;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    padding: 0 16px;
+  }
+  /* Tabular digits and no smoothing animation: every reading must be sharp in the video. */
+  #counter {
+    font-family: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: min(24vw, 46vh);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #unit { color: var(--dim); font-size: min(3vw, 5vh); }
+  #rate { color: var(--dim); font-size: min(2.4vw, 4vh); font-variant-numeric: tabular-nums; }
+  #rate.low { color: var(--warn); }
+  #help {
+    position: fixed;
+    left: 0; right: 0; bottom: 3vh;
+    text-align: center;
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  #help button {
+    font: inherit;
+    color: var(--fg);
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  #help button:hover { background: #333; }
+  :fullscreen #help { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="counter" title="Click to reset" aria-label="Elapsed milliseconds">000000</div>
+  <div id="unit">ms</div>
+  <div id="rate">measuring refresh rate…</div>
+</main>
+<div id="help">
+  <button id="full" type="button">Fullscreen (F)</button>
+  &nbsp; Reset: R or click the number &nbsp;·&nbsp; Esc leaves fullscreen
+</div>
+<script>
+(function () {
+  'use strict';
+  var WRAP = 1000000;
+  var counter = document.getElementById('counter');
+  var rate = document.getElementById('rate');
+  var origin = performance.now();
+  var lastText = '';
+
+  // The refresh rate the page really gets, from the frame times over the last second.
+  var frames = 0;
+  var windowStart = origin;
+
+  function pad(n) {
+    var s = String(n);
+    while (s.length < 6) { s = '0' + s; }
+    return s;
+  }
+
+  function tick(now) {
+    var ms = Math.floor(now - origin) % WRAP;
+    if (ms < 0) { ms += WRAP; }
+    var text = pad(ms);
+    if (text !== lastText) {
+      counter.textContent = text;
+      lastText = text;
+    }
+
+    frames += 1;
+    if (now - windowStart >= 1000) {
+      var hz = frames * 1000 / (now - windowStart);
+      rate.textContent = 'page refresh ' + hz.toFixed(1) + ' Hz';
+      rate.className = hz < 55 ? 'low' : '';
+      frames = 0;
+      windowStart = now;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    origin = performance.now();
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  counter.addEventListener('click', reset);
+  document.getElementById('full').addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+    if (e.key === 'r' || e.key === 'R') { reset(); }
+  });
+  requestAnimationFrame(tick);
+}());
+</script>
+</body>
+</html>

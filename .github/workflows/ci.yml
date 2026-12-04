@@ -1,0 +1,106 @@
+# Build and test the Windows host (release + asan presets) and the Android app.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host (${{ matrix.preset }})
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [windows-release, windows-asan]
+    steps:
+      - uses: actions/checkout@v4
+
+      # LANRD_VCPKG is our own vcpkg checkout. VCPKG_ROOT itself is set only on the Configure step,
+      # because the MSVC developer environment can export Visual Studio's bundled vcpkg as VCPKG_ROOT.
+      - name: Read the vcpkg baseline and set vcpkg paths
+        id: baseline
+        shell: pwsh
+        run: |
+          $sha = (Get-Content host/vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "LANRD_VCPKG=$env:RUNNER_TEMP\vcpkg" >> $env:GITHUB_ENV
+          "VCPKG_BINARY_SOURCES=clear;files,$env:RUNNER_TEMP\vcpkg-cache,readwrite" >> $env:GITHUB_ENV
+
+      # A checkout of vcpkg at exactly the pinned baseline, so port versions match local builds.
+      - name: Set up vcpkg at the baseline
+        shell: pwsh
+        run: |
+          git clone --filter=blob:none https://github.com/microsoft/vcpkg.git "$env:LANRD_VCPKG"
+          git -C "$env:LANRD_VCPKG" checkout --quiet ${{ steps.baseline.outputs.sha }}
+          & "$env:LANRD_VCPKG\bootstrap-vcpkg.bat" -disableMetrics
+          New-Item -ItemType Directory -Force "${{ runner.temp }}\vcpkg-cache" | Out-Null
+
+      - name: Cache vcpkg binaries
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}\vcpkg-cache
+          key: vcpkg-${{ matrix.preset }}-${{ hashFiles('host/vcpkg.json', 'host/triplets/**') }}
+          restore-keys: vcpkg-${{ matrix.preset }}-
+
+      - name: Set up the MSVC x64 developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure
+        working-directory: host
+        env:
+          VCPKG_ROOT: ${{ env.LANRD_VCPKG }}
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        working-directory: host
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        working-directory: host
+        run: ctest --preset ${{ matrix.preset }}
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Install the exact SDK packages instead of relying on the runner image.
+      - name: Install Android SDK packages
+        run: |
+          build_tools=$(sed -n 's/^buildTools *= *"\(.*\)"/\1/p' android/gradle/libs.versions.toml)
+          echo "build-tools version: $build_tools"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null
+          # SDK platform IDs now carry a minor version: API 37 is "platforms;android-37.0".
+          "$sdkmanager" "platforms;android-37.0" "build-tools;$build_tools" "platform-tools"
+
+      - name: Build and unit-test
+        working-directory: android
+        run: ./gradlew --console=plain assembleDebug testDebugUnitTest

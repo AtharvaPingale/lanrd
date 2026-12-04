@@ -1,0 +1,54 @@
+{
+  "input": [
+    {
+      "event": {
+        "type": "MOUSE_ABS",
+        "x": 32768,
+        "y": 16384
+      },
+      "plaintext": "0100800040"
+    },
+    {
+      "event": {
+        "type": "SCROLL",
+        "dx": -120,
+        "dy": 360
+      },
+      "plaintext": "0388ff6801"
+    }
+  ],
+  "nack": [
+    {
+      "name": "ranges",
+      "nack": {
+        "epoch": 1,
+        "frame_id": 7,
+        "ranges": [
+          {
+            "first_index": 3,
+            "count": 1
+          },
+          {
+            "first_index": 10,
+            "count": 5
+          }
+        ]
+      },
+      "plaintext": "010700000002030001000a000500"
+    },
+    {
+      "name": "whole_frame",
+      "nack": {
+        "epoch": 1,
+        "frame_id": 8,
+        "ranges": [
+          {
+            "first_index": 0,
+            "count": 65535
+          }
+        ]
+      },
+      "plaintext": "0108000000010000ffff"
+    }
+  ]
+}

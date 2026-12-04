@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lanrd_primary">#B7C4FF</color>
+    <color name="lanrd_on_primary">#002A78</color>
+    <color name="lanrd_primary_container">#173AAE</color>
+    <color name="lanrd_on_primary_container">#DDE1FF</color>
+    <color name="lanrd_secondary_container">#424659</color>
+    <color name="lanrd_on_secondary_container">#DFE2F5</color>
+    <color name="lanrd_surface">#121318</color>
+    <color name="lanrd_surface_container">#1F1F25</color>
+    <color name="lanrd_on_surface">#E4E1E9</color>
+    <color name="lanrd_on_surface_variant">#C6C5D0</color>
+    <color name="lanrd_error">#FFB4AB</color>
+    <color name="lanrd_error_container">#93000A</color>
+    <color name="lanrd_on_error_container">#FFDAD6</color>
+</resources>

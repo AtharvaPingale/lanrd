@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "lanrd-host",
+  "version": "0.1.0",
+  "description": "lanrd Windows host",
+  "dependencies": [
+    "gtest",
+    "nayuki-qr-code-generator",
+    "nlohmann-json",
+    "openssl",
+    "spdlog"
+  ],
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+}

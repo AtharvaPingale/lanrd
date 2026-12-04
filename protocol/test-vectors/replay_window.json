@@ -1,0 +1,110 @@
+{
+  "window": 8192,
+  "steps": [
+    {
+      "seq": "0",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "5",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "5",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "3",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "3",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "9000",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "807",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "808",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "809",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "809",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "9000",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "9223372036854775808",
+      "commit": false,
+      "expect_accept": true
+    },
+    {
+      "seq": "9001",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "20000",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "11809",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "11808",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "19999",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "20000",
+      "commit": true,
+      "expect_accept": false
+    },
+    {
+      "seq": "18446744073709551614",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "18446744073709551615",
+      "commit": true,
+      "expect_accept": true
+    },
+    {
+      "seq": "18446744073709551615",
+      "commit": true,
+      "expect_accept": false
+    }
+  ]
+}

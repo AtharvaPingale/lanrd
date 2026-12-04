@@ -1,0 +1,158 @@
+{
+  "valid": [
+    {
+      "name": "typical",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "h": "192.168.1.5",
+      "p": 9002,
+      "id": "1011121314151617",
+      "t": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical": true
+    },
+    {
+      "name": "reordered",
+      "uri": "lanrd://pair?t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&id=1011121314151617&p=9002&h=192.168.1.5",
+      "h": "192.168.1.5",
+      "p": 9002,
+      "id": "1011121314151617",
+      "t": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical": false
+    },
+    {
+      "name": "emulator_max_port",
+      "uri": "lanrd://pair?h=10.0.2.2&p=65535&id=ffffffffffffffff&t=__________________________________________8",
+      "h": "10.0.2.2",
+      "p": 65535,
+      "id": "ffffffffffffffff",
+      "t": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "canonical": true
+    },
+    {
+      "name": "zeros_min_port",
+      "uri": "lanrd://pair?h=0.0.0.0&p=1&id=0000000000000000&t=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "h": "0.0.0.0",
+      "p": 1,
+      "id": "0000000000000000",
+      "t": "0000000000000000000000000000000000000000000000000000000000000000",
+      "canonical": true
+    }
+  ],
+  "invalid": [
+    {
+      "reason": "empty",
+      "uri": ""
+    },
+    {
+      "reason": "scheme case",
+      "uri": "LANRD://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "other scheme",
+      "uri": "https://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "path case",
+      "uri": "lanrd://Pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "leading space",
+      "uri": " lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "trailing newline",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8\n"
+    },
+    {
+      "reason": "no parameters",
+      "uri": "lanrd://pair?"
+    },
+    {
+      "reason": "missing h",
+      "uri": "lanrd://pair?p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "missing t",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617"
+    },
+    {
+      "reason": "duplicate p",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&p=9003&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "unknown parameter",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&v=1"
+    },
+    {
+      "reason": "empty parameter",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&"
+    },
+    {
+      "reason": "fragment",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8#x"
+    },
+    {
+      "reason": "h with three parts",
+      "uri": "lanrd://pair?h=192.168.1&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "h leading zero",
+      "uri": "lanrd://pair?h=192.168.01.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "h part over 255",
+      "uri": "lanrd://pair?h=192.168.1.256&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "h hostname",
+      "uri": "lanrd://pair?h=myhost&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "p zero",
+      "uri": "lanrd://pair?h=192.168.1.5&p=0&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "p over 65535",
+      "uri": "lanrd://pair?h=192.168.1.5&p=65536&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "p leading zero",
+      "uri": "lanrd://pair?h=192.168.1.5&p=09002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "p sign",
+      "uri": "lanrd://pair?h=192.168.1.5&p=+9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "id uppercase",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=AAAAAAAAAAAAAAAA&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "id 14 chars",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=11121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "reason": "t padded",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+    },
+    {
+      "reason": "t 31 bytes",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHg"
+    },
+    {
+      "reason": "t 33 bytes",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8AA"
+    },
+    {
+      "reason": "t non-zero unused bits",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh9"
+    },
+    {
+      "reason": "t standard alphabet",
+      "uri": "lanrd://pair?h=192.168.1.5&p=9002&id=1011121314151617&t=++++++++++++++++++++++++++++++++++++++++++8"
+    },
+    {
+      "reason": "percent-encoded",
+      "uri": "lanrd://pair?h=192.168.1.5&p=90%302&id=1011121314151617&t=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    }
+  ]
+}
